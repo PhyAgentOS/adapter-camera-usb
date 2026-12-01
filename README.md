@@ -1,10 +1,36 @@
-[English](README.md) | [中文](README_zh.md)
-
-Patch `2.1.3` includes the current locked Quinn dependency fixes (`quinn-proto 0.11.19`, `quinn-udp 0.5.16`). This remains a Forge 2.x / Dora 1.x release. Forge 2.x is a **BREAKING CHANGE** from 1.x; align Forge libraries, nodes and Dora before connecting nodes.
+# USB camera
 
 [English](README.md) | [简体中文](README_zh.md)
 
-# USB camera
+Patch `2.1.3` includes the current locked Quinn dependency fixes (`quinn-proto 0.11.19`, `quinn-udp 0.5.16`). This remains a Forge 2.x / Dora 1.x release. Forge 2.x is a **BREAKING CHANGE** from 1.x; align Forge libraries, nodes and Dora before connecting nodes.
+
+## Node interfaces and wiring
+
+Capture frames from a USB camera. The configuration selects the output ID and raw or compressed image format.
+
+| Entry point | Inputs | Outputs | Typical upstream | Typical downstream |
+| --- | --- | --- | --- | --- |
+| `usb_camera` | `tick` | `image` | timer | viewer / policy |
+| `usb_camera_test_sink` | `image` | — | sensor | test |
+
+Declared commands · [Cargo.toml](Cargo.toml) (`usb_camera`, `usb_camera_test_sink`)
+
+Port definitions · [config.rs](src/config.rs) · [main.rs](src/main.rs)
+
+Example connections
+
+- [examples/dora_sensor_stream/dataflow.yaml](examples/dora_sensor_stream/dataflow.yaml) — `sensor/image` → `sink/image`
+
+### Endpoints and Tool bindings
+
+This node has no Forge ToolEndpoint registration. Its Dora ports are the integration surface.
+
+### Version lines
+
+| Branch | Runtime family | Source for this line |
+| --- | --- | --- |
+| `master` | Forge 2.x | [Cargo.toml](Cargo.toml) · [interface](src/main.rs) |
+| `stable/1.x` | Forge 1.x | [Cargo.toml](https://github.com/PhyAgentOS/adapter-camera-usb/blob/f3e2c0e115286ebe20d7c46409d841daaf4ae186/Cargo.toml) · [interface](https://github.com/PhyAgentOS/adapter-camera-usb/blob/f3e2c0e115286ebe20d7c46409d841daaf4ae186/src/main.rs) |
 
 ## BREAKING CHANGE: Forge 2.x / Dora 1.x migration
 
